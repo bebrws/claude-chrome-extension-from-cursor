@@ -6,6 +6,10 @@ I find Claude Chrome's extension to be much more powerful than Cursor's current 
 
 It is useful and I wanted to test out sakana fugu ultra.
 
+## Easiest install method
+
+Clone this repo, cd to the directory, and ask a coding harness to install it. Maybe just ask it to install the Cursor Command.
+
 ## Example usage
 
 Open the relevant page in your default browser and make sure it is the currently selected tab. Then ask Cursor to use the Claude Chrome extension.
