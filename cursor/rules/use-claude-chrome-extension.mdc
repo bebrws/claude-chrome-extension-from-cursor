@@ -1,0 +1,29 @@
+---
+description: Use the Claude Chrome extension in the existing default browser/current tab, then use the result in Cursor.
+alwaysApply: true
+---
+
+# Use Claude Chrome Extension When Requested
+
+When the user explicitly asks to use the Claude Chrome extension, Claude in Chrome, the current browser tab, the default browser session, logged-in browser accounts, or similar browser-only context, use this local tool instead of opening a new browser:
+
+```bash
+~/.local/bin/claude-current-tab --response-only "<task for Claude Chrome extension>"
+```
+
+Rules:
+
+- Use the existing default system browser and currently selected tab; do not use `claude --chrome`, Playwright, or a new browser unless the user separately asks.
+- Prefer `--response-only` when Cursor needs to consume Claude's answer and continue coding.
+- Use `--wait-response` instead of `--response-only` if you need JSON metadata including the active tab URL/title.
+- For long or scrolling Claude responses, the tool reads the side panel through macOS Accessibility; do not rely on screenshot OCR.
+- After receiving Claude's response, summarize the findings briefly, inspect/edit the relevant repo files in Cursor, and continue the coding task.
+- If Claude reports that it needs user permission in the browser, ask the user to approve it in the browser and then continue.
+
+Suggested prompt shape:
+
+```text
+You are being used from Cursor. Analyze the currently selected browser tab using the Claude Chrome extension and my logged-in browser session. Return a concise, implementation-focused report with: observed evidence, likely root cause, exact files/functions/scripts Cursor should inspect or modify, recommended code change, and any uncertainty. Do not make code changes yourself unless asked in the browser; Cursor will apply code changes after reading your answer.
+
+Task: <user task>
+```
